@@ -115,7 +115,7 @@ function Player(root){
   S.eps.forEach(function(e,i){
    if(S.promos.length&&used<max&&i>=off&&(i-off)%every===0&&!(ins.avoidBackToBack&&i-lastPromo<2)){var p=S.promos[pi%S.promos.length];pi++;used++;lastPromo=i;html+=promoCard(p,i+used)}
    var isNew=S.mode==='episodes'&&e.id===latest&&seenLatest&&seenLatest!==latest;
-   html+='<button class="qrp-card" type="button" role="listitem" data-id="'+esc(e.id)+'" aria-current="'+(S.cur&&S.cur.id===e.id)+'"><div class="th"><img src="'+esc(e.thumb)+'" alt="" loading="lazy" decoding="async" width="320" height="180">'+(isNew?'<span class="new">NEW</span>':(i===0?'<span class="now">LATEST</span>':''))+'<span class="dur">'+dur(e.durationSec)+'</span>'+cardProg(e)+'</div><div class="tx"><b>'+esc(e.title)+'</b><small>'+cardSub(e)+'</small></div></button>'});
+   html+='<button class="qrp-card" type="button" role="listitem" data-id="'+esc(e.id)+'" aria-current="'+(S.cur&&S.cur.id===e.id)+'"><div class="th"><img src="'+esc(e.thumb)+'" alt="" loading="lazy" decoding="async" width="320" height="180">'+(isNew?'<span class="new">NEW</span>':(i===0?'<span class="now">LATEST</span>':''))+'<span class="dur">'+(e.clip?fmt(e.durationSec):dur(e.durationSec))+'</span>'+cardProg(e)+'</div><div class="tx"><b>'+esc(e.title)+'</b><small>'+cardSub(e)+'</small></div></button>'});
   rail.innerHTML=html||'<div class="qrp-empty">'+(S.mode==='clips'?'Clips':'Episodes')+' are on their way. Check back soon.</div>';
   $('.qrp-count').textContent=S.eps.length?S.eps.length+' '+noun(S.eps.length):'';
   observePromos()}
